@@ -263,10 +263,10 @@ Un service de "racourcissement d'URL" est mis à disposition via un plugin de co
     $socialLinkUrl = $this->shortenUrl()->shortenUrl($socialLinkUrl);
 
 ## MailService
-PlaygroundCore met à disposition un service d'envoi de mail. Plus besoin de se préoccuper de cette fonctionnalité, il est possible simplement d'envoyer des mails au format texte ou html en s'appuyant sur la config de adfabcore.local.php, et en bénéficiant de la fonctionnalité de templating des mails.
+PlaygroundCore met à disposition un service d'envoi de mail. Plus besoin de se préoccuper de cette fonctionnalité, il est possible simplement d'envoyer des mails au format texte ou html en s'appuyant sur la config de playgroundcore.local.php, et en bénéficiant de la fonctionnalité de templating des mails.
 
 ### Usage
-Configuration de l'envoi des mails : Dans adfabcore.local.php
+Configuration de l'envoi des mails : Dans playgroundcore.local.php
 
     'transport_class' => 'Zend\Mail\Transport\File',
     'options_class' => 'Zend\Mail\Transport\FileOptions',
@@ -313,15 +313,15 @@ Cette configuration typique d'un serveur AWS illustre la config d'un serveur sé
 
 Afin d'envoyer un mail, il suffira d'instancier le service de cette manière : 
 
-    $mailService = $this->getServiceManager()->get('adfabgame_message');
-    $message = $mailService->createHtmlMessage($from, $to, $subject, 'adfab-game/frontend/email/template.phtml', array('game' => $game, 'skinUrl' => $skinUrl));
+    $mailService = $this->getServiceManager()->get('playgroundgame_message');
+    $message = $mailService->createHtmlMessage($from, $to, $subject, 'playground-game/frontend/email/template.phtml', array('game' => $game, 'skinUrl' => $skinUrl));
     $mailService->send($message);
 
 exemple :
 
     public function sendGameMail($game, $user, $template = 'postvote')
     {
-        $mailService = $this->getServiceManager()->get('adfabgame_message');
+        $mailService = $this->getServiceManager()->get('playgroundgame_message');
         $from 		 = 'sender@test.com';
         $to          = $user->getEmail();
 		$subject 	 = 'Club Metro';
@@ -333,7 +333,7 @@ exemple :
             $from = $config['contact']['email'];
         }
 
-        $message = $mailService->createHtmlMessage($from, $to, $subject, 'adfab-game/frontend/email/'.$template, array('game' => $game, 'skinUrl' => $skinUrl));
+        $message = $mailService->createHtmlMessage($from, $to, $subject, 'playground-game/frontend/email/'.$template, array('game' => $game, 'skinUrl' => $skinUrl));
         $mailService->send($message);
     }
 
@@ -400,11 +400,11 @@ Voici un exemple de configuration de layout sur le module Game :
 		'AdfabGame' => array(
 			'default_layout' => 'layout/2columns-right',
 			'controllers' => array(
-				'adfabgame'   => array(
+				'playgroundgame'   => array(
 					'default_layout' => 'layout/1column',
 					'actions' => array(
 						'index' => array(
-							'default_layout' => 'adfabgame/layout/2columns-left',
+							'default_layout' => 'playgroundgame/layout/2columns-left',
 						)
 					),
 				),
@@ -432,7 +432,7 @@ On peut ensuite associer des layouts spécifiques pour certains controllers du m
 		'AdfabGame' => array(
 			'default_layout' => 'layout/2columns-right',
 			'controllers' => array(
-				'adfabgame'   => array(
+				'playgroundgame'   => array(
 					'default_layout' => 'layout/1column',
 				),
 			),
@@ -440,7 +440,7 @@ On peut ensuite associer des layouts spécifiques pour certains controllers du m
 	),
     )
 
-Ainsi, toutes les pages du module Game utiliserons le layout 2columns-right (qui est défini dans le module application) sauf les pages gérées par le controller "adfabgame" qui elles adopteront le layout 1column (lui aussi défini dans application).
+Ainsi, toutes les pages du module Game utiliserons le layout 2columns-right (qui est défini dans le module application) sauf les pages gérées par le controller "playgroundgame" qui elles adopteront le layout 1column (lui aussi défini dans application).
 
 Enfin, il est possible de spécialiser un layout pour une action. Ex. :
 
@@ -449,11 +449,11 @@ Enfin, il est possible de spécialiser un layout pour une action. Ex. :
 		'AdfabGame' => array(
 			'default_layout' => 'layout/2columns-right',
 			'controllers' => array(
-				'adfabgame'   => array(
+				'playgroundgame'   => array(
 					'default_layout' => 'layout/1column',
 					'actions' => array(
 						'index' => array(
-							'default_layout' => 'adfabgame/layout/2columns-left',
+							'default_layout' => 'playgroundgame/layout/2columns-left',
 						)
 					),
 				),
@@ -462,17 +462,17 @@ Enfin, il est possible de spécialiser un layout pour une action. Ex. :
 	),
     )
 
-Ainsi, toutes les pages du module Game utiliserons le layout 2columns-right (qui est défini dans le module application) sauf les pages gérées par le controller "adfabgame" qui elles adopteront le layout 1column (lui aussi défini dans application), à l'exception de l'action "index" qui elle profitera du layout adfabgame/layout/2columns-left.
+Ainsi, toutes les pages du module Game utiliserons le layout 2columns-right (qui est défini dans le module application) sauf les pages gérées par le controller "playgroundgame" qui elles adopteront le layout 1column (lui aussi défini dans application), à l'exception de l'action "index" qui elle profitera du layout playgroundgame/layout/2columns-left.
 
 A noter que ce layout est défini dans le module Game ! Ce qui signifie que l'on peut donc déclarer des layouts spécifiques à un module. Pour cela, ne pas oublier de déclarer où se trouve ce layout dans la config du module :
 
     'template_map' => array(
-        'adfabgame/layout/2columns-left' => __DIR__ . '/../view/layout/2columns-left.phtml',
+        'playgroundgame/layout/2columns-left' => __DIR__ . '/../view/layout/2columns-left.phtml',
     ),
 
 Je vous laisse imaginer la souplesse qu'un tel système procure...
 
-Afin de conserver une vision claire des emplacements des layouts, je préconise de préfixer les layouts se trouvant dans un module spécifique par le nom de ce module. Exemple dans le cas ci-dessus : Le layout 2columns-left est préfixé par adfabgame : 'adfabgame/layout/2columns-left'
+Afin de conserver une vision claire des emplacements des layouts, je préconise de préfixer les layouts se trouvant dans un module spécifique par le nom de ce module. Exemple dans le cas ci-dessus : Le layout 2columns-left est préfixé par playgroundgame : 'playgroundgame/layout/2columns-left'
 
 ### Les templates de bloc structurels
 Une fois un layout défini, celui contient des blocs structurels afin d'organiser la page. On retrouve presque systématiquement les blocs structurels suivants :
@@ -495,22 +495,22 @@ Voici un exemple de configuration complet, nous allons le détailler par la suit
 	'AdfabGame' => array(
 		'default_layout' => 'layout/1column',
 		'children_views' => array(
-			'col_right'  => 'adfab-game/layout/col-right/index.phtml',
-			'col_left'	 => 'adfab-game/layout/col-left/index.phtml',
-			'footer'     => 'adfab-game/layout/footer/index.phtml',
+			'col_right'  => 'playground-game/layout/col-right/index.phtml',
+			'col_left'	 => 'playground-game/layout/col-left/index.phtml',
+			'footer'     => 'playground-game/layout/footer/index.phtml',
 		),
 		'controllers' => array(
-			'adfabgame'   => array(
+			'playgroundgame'   => array(
 				'default_layout' => 'layout/1column',
 				'children_views' => array(
-					'col_right'  => 'adfab-game/layout/col-right/adfabgame.phtml',
-					'header'	=> 'adfab-game/layout/header/adfabgame.phtml'
+					'col_right'  => 'playground-game/layout/col-right/playgroundgame.phtml',
+					'header'	=> 'playground-game/layout/header/playgroundgame.phtml'
 				),
 				'actions' => array(
 					'index' => array(
 						'default_layout' => 'layout/2columns-right',
 						'children_views' => array(
-							'col_right'  => 'adfab-game/layout/col-right/adfabgame-intro.phtml',
+							'col_right'  => 'playground-game/layout/col-right/playgroundgame-intro.phtml',
 						),
 					)
 				)
@@ -528,17 +528,17 @@ On peut d'abord définir des vues spécifiques au niveau d'un module :
 	'AdfabGame' => array(
 		'default_layout' => 'layout/3columns',
 		'children_views' => array(
-			'col_right'  => 'adfab-game/layout/col-right/index.phtml',
-			'col_left'	 => 'adfab-game/layout/col-left/index.phtml',
-			'footer'     => 'adfab-game/layout/footer/index.phtml',
+			'col_right'  => 'playground-game/layout/col-right/index.phtml',
+			'col_left'	 => 'playground-game/layout/col-left/index.phtml',
+			'footer'     => 'playground-game/layout/footer/index.phtml',
 		),
 	),
     ),
 
 Ici, je définis 3 templates de blocs :
-* col_right : adfab-game/layout/col-right/index.phtml
-* col_left : adfab-game/layout/col-left/index.phtml
-* footer : adfab-game/layout/footer/index.phtml
+* col_right : playground-game/layout/col-right/index.phtml
+* col_left : playground-game/layout/col-left/index.phtml
+* footer : playground-game/layout/footer/index.phtml
 Cela signifie que pour toutes les pages du module Game, les blocs de droite, de gauche et le footer auront un template spécifique.
 
 A noter ici que nous avons défini ces templates parce que le layout du module est de type 3columns. Il est donc pertinent de définir des templates pour les colonnes de gauche et de droite.
@@ -549,16 +549,16 @@ Imaginons maintenant que je souhaite une présentation spéciale pour un control
 	'AdfabGame' => array(
 		'default_layout' => 'layout/1column',
 		'children_views' => array(
-			'col_right'  => 'adfab-game/layout/col-right/index.phtml',
-			'col_left'	 => 'adfab-game/layout/col-left/index.phtml',
-			'footer'     => 'adfab-game/layout/footer/index.phtml',
+			'col_right'  => 'playground-game/layout/col-right/index.phtml',
+			'col_left'	 => 'playground-game/layout/col-left/index.phtml',
+			'footer'     => 'playground-game/layout/footer/index.phtml',
 		),
 		'controllers' => array(
 			'adfabgame'   => array(
 				'default_layout' => 'layout/2columns-right',
 				'children_views' => array(
-					'col_right'  => 'adfab-game/layout/col-right/adfabgame.phtml',
-					'header'	=> 'adfab-game/layout/header/adfabgame.phtml'
+					'col_right'  => 'playground-game/layout/col-right/adfabgame.phtml',
+					'header'	=> 'playground-game/layout/header/adfabgame.phtml'
 				),
 			),
 		),
@@ -577,22 +577,22 @@ Enfin, je souhaite qu'une page gérée par l'action 'index' soit spécifiquement
 	'AdfabGame' => array(
 		'default_layout' => 'layout/1column',
 		'children_views' => array(
-			'col_right'  => 'adfab-game/layout/col-right/index.phtml',
-			'col_left'	 => 'adfab-game/layout/col-left/index.phtml',
-			'footer'     => 'adfab-game/layout/footer/index.phtml',
+			'col_right'  => 'playground-game/layout/col-right/index.phtml',
+			'col_left'	 => 'playground-game/layout/col-left/index.phtml',
+			'footer'     => 'playground-game/layout/footer/index.phtml',
 		),
 		'controllers' => array(
 			'adfabgame'   => array(
 				'default_layout' => 'layout/1column',
 				'children_views' => array(
-					'col_right'  => 'adfab-game/layout/col-right/adfabgame.phtml',
-					'header'	=> 'adfab-game/layout/header/adfabgame.phtml'
+					'col_right'  => 'playground-game/layout/col-right/adfabgame.phtml',
+					'header'	=> 'playground-game/layout/header/adfabgame.phtml'
 				),
 				'actions' => array(
 					'index' => array(
 						'default_layout' => 'layout/3columns',
 						'children_views' => array(
-							'col_right'  => 'adfab-game/layout/col-right/adfabgame-intro.phtml',
+							'col_right'  => 'playground-game/layout/col-right/adfabgame-intro.phtml',
 						),
 					)
 				)
@@ -604,7 +604,7 @@ Enfin, je souhaite qu'une page gérée par l'action 'index' soit spécifiquement
 On voit que le layout par défaut est à nouveau 3 columns.
 Le template de sa colonne de gauche sera héritée de la définition au niveau du module.
 Celui du header est celui défini au niveau du contrôleur.
-Et la colonne de droite possèdera le template spécifique 'adfab-game/layout/col-right/adfabgame-intro.phtml'
+Et la colonne de droite possèdera le template spécifique 'playground-game/layout/col-right/adfabgame-intro.phtml'
 
 ### Utilisation de ces templates dans les layout
 Voici comment dans un layout, on utilise la définition de ces templates :
@@ -657,7 +657,7 @@ Ce paginator hérite de celui de Doctrine, il permet notamment de faire un COUNT
 ### usage
     use Zend\Paginator\Paginator;
     use DoctrineORMModule\Paginator\Adapter\DoctrinePaginator as DoctrineAdapter;
-    use AdfabCore\ORM\Pagination\LargeTablePaginator as ORMPaginator;
+    use PlaygroundCore\ORM\Pagination\LargeTablePaginator as ORMPaginator;
  
      class AdminController extends AbstractActionController
      {
