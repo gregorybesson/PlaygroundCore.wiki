@@ -554,18 +554,18 @@ Imaginons maintenant que je souhaite une présentation spéciale pour un control
 			'footer'     => 'playground-game/layout/footer/index.phtml',
 		),
 		'controllers' => array(
-			'adfabgame'   => array(
+			'playgroundgame'   => array(
 				'default_layout' => 'layout/2columns-right',
 				'children_views' => array(
-					'col_right'  => 'playground-game/layout/col-right/adfabgame.phtml',
-					'header'	=> 'playground-game/layout/header/adfabgame.phtml'
+					'col_right'  => 'playground-game/layout/col-right/playgroundgame.phtml',
+					'header'	=> 'playground-game/layout/header/playgroundgame.phtml'
 				),
 			),
 		),
 	),
     ),
 
-Je me retrouve comme précédemment avec mes 3 blocs définis au niveau du module Game. Mais pour les pages gérées par le controleur adfabgame, nous sommes passés à un layout 2columns-right et nous assignons à la colonne de droite un template spécifique à ce controleur. De même, nous définissons un template spécifique pour le header, pour chacune des pages de ce controleur donc.
+Je me retrouve comme précédemment avec mes 3 blocs définis au niveau du module Game. Mais pour les pages gérées par le controleur playgroundgame, nous sommes passés à un layout 2columns-right et nous assignons à la colonne de droite un template spécifique à ce controleur. De même, nous définissons un template spécifique pour le header, pour chacune des pages de ce controleur donc.
 
 A noter que le template du footer défini au niveau du module est bien assigné au controleur.
 
@@ -582,17 +582,17 @@ Enfin, je souhaite qu'une page gérée par l'action 'index' soit spécifiquement
 			'footer'     => 'playground-game/layout/footer/index.phtml',
 		),
 		'controllers' => array(
-			'adfabgame'   => array(
+			'playgroundgame'   => array(
 				'default_layout' => 'layout/1column',
 				'children_views' => array(
-					'col_right'  => 'playground-game/layout/col-right/adfabgame.phtml',
-					'header'	=> 'playground-game/layout/header/adfabgame.phtml'
+					'col_right'  => 'playground-game/layout/col-right/playgroundgame.phtml',
+					'header'	=> 'playground-game/layout/header/playgroundgame.phtml'
 				),
 				'actions' => array(
 					'index' => array(
 						'default_layout' => 'layout/3columns',
 						'children_views' => array(
-							'col_right'  => 'playground-game/layout/col-right/adfabgame-intro.phtml',
+							'col_right'  => 'playground-game/layout/col-right/playgroundgame-intro.phtml',
 						),
 					)
 				)
@@ -604,7 +604,7 @@ Enfin, je souhaite qu'une page gérée par l'action 'index' soit spécifiquement
 On voit que le layout par défaut est à nouveau 3 columns.
 Le template de sa colonne de gauche sera héritée de la définition au niveau du module.
 Celui du header est celui défini au niveau du contrôleur.
-Et la colonne de droite possèdera le template spécifique 'playground-game/layout/col-right/adfabgame-intro.phtml'
+Et la colonne de droite possèdera le template spécifique 'playground-game/layout/col-right/playgroundgame-intro.phtml'
 
 ### Utilisation de ces templates dans les layout
 Voici comment dans un layout, on utilise la définition de ces templates :
