@@ -397,7 +397,7 @@ Voici un exemple de configuration de layout sur le module Game :
 
     return array(
 	'core_layout' => array(
-		'AdfabGame' => array(
+		'PlaygroundGame' => array(
 			'default_layout' => 'layout/2columns-right',
 			'controllers' => array(
 				'playgroundgame'   => array(
@@ -417,7 +417,7 @@ Il est tout d'abord possible de définir un layout spécifique pour l'ensemble d
 
     return array(
 	'core_layout' => array(
-		'AdfabGame' => array(
+		'PlaygroundGame' => array(
 			'default_layout' => 'layout/2columns-right',
 		),
 	),
@@ -429,7 +429,7 @@ On peut ensuite associer des layouts spécifiques pour certains controllers du m
 
     return array(
 	'core_layout' => array(
-		'AdfabGame' => array(
+		'PlaygroundGame' => array(
 			'default_layout' => 'layout/2columns-right',
 			'controllers' => array(
 				'playgroundgame'   => array(
@@ -446,7 +446,7 @@ Enfin, il est possible de spécialiser un layout pour une action. Ex. :
 
     return array(
 	'core_layout' => array(
-		'AdfabGame' => array(
+		'PlaygroundGame' => array(
 			'default_layout' => 'layout/2columns-right',
 			'controllers' => array(
 				'playgroundgame'   => array(
@@ -492,7 +492,7 @@ Ce système permet la définition des templates de bloc en cascade, comme on va 
 Voici un exemple de configuration complet, nous allons le détailler par la suite :
 
     'core_layout' => array(
-	'AdfabGame' => array(
+	'PlaygroundGame' => array(
 		'default_layout' => 'layout/1column',
 		'children_views' => array(
 			'col_right'  => 'playground-game/layout/col-right/index.phtml',
@@ -525,7 +525,7 @@ Vous reconnaissez la partie des définition de layout vue dans le chapitre préc
 On peut d'abord définir des vues spécifiques au niveau d'un module :
 
     'core_layout' => array(
-	'AdfabGame' => array(
+	'PlaygroundGame' => array(
 		'default_layout' => 'layout/3columns',
 		'children_views' => array(
 			'col_right'  => 'playground-game/layout/col-right/index.phtml',
@@ -546,7 +546,7 @@ A noter ici que nous avons défini ces templates parce que le layout du module e
 Imaginons maintenant que je souhaite une présentation spéciale pour un controleur de Game :
 
     'core_layout' => array(
-	'AdfabGame' => array(
+	'PlaygroundGame' => array(
 		'default_layout' => 'layout/1column',
 		'children_views' => array(
 			'col_right'  => 'playground-game/layout/col-right/index.phtml',
@@ -574,7 +574,7 @@ A noter aussi que le template de la colonne de gauche défini au niveau du modul
 Enfin, je souhaite qu'une page gérée par l'action 'index' soit spécifiquement chartée :
 
     'core_layout' => array(
-	'AdfabGame' => array(
+	'PlaygroundGame' => array(
 		'default_layout' => 'layout/1column',
 		'children_views' => array(
 			'col_right'  => 'playground-game/layout/col-right/index.phtml',
