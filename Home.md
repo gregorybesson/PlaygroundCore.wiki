@@ -668,3 +668,28 @@ Ce paginator hérite de celui de Doctrine, il permet notamment de faire un COUNT
        $paginator->setItemCountPerPage(100);
        $paginator->setCurrentPageNumber($this->getEvent()->getRouteMatch()->getParam('p'));
        ...
+
+# Twilio (https://www.twilio.com/)
+Service exposing api for voice and sms
+
+Set you "sid" + "token" in the config/autoload/playgroundcore.global.php config file :
+
+    'twilio' => array(
+        'sid' => 'yourSID',
+        'token' => 'yourToken',
+    ),
+
+then you'll be ready to use the Twilio PHP helper library : https://twilio-php.readthedocs.org/en/latest/
+
+an example to send a SMS :
+    
+    $twilio = $this->getServiceLocator()->get('twilio');
+    try {
+        $message = $twilio->account->messages->create(array(
+            "From" => "+15005550006",
+            "To" => "+33688888888",
+            "Body =>"Hello from Playground !",
+        ));
+    } catch (Services_Twilio_RestException $e) {
+        echo $e->getMessage();
+    }
