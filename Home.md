@@ -688,7 +688,7 @@ an example to send a SMS :
         $message = $twilio->account->messages->create(array(
             "From" => "+15005550006",
             "To" => "+33688888888",
-            "Body =>"Hello from Playground !",
+            "Body" =>"Hello from Playground !",
         ));
     } catch (Services_Twilio_RestException $e) {
         echo $e->getMessage();
