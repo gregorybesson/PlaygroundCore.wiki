@@ -710,7 +710,7 @@ The config is declared in playgroundcore.global.php or playgroundcore.local.php 
 
     'phpvideotoolkit' => array(
         'temp_directory'              => '.',
-        'ffmpeg'                      => '/Users/greg/git/heineken/data/ffmpeg',
+        'ffmpeg'                      => '/usr/local/bin/ffmpeg',
         'ffprobe'                     => '/usr/local/bin/ffprobe',
         'yamdi'                       => '/usr/local/bin/yamdi',
         'qtfaststart'                 => '/usr/local/bin/qt-faststart',
