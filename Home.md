@@ -693,3 +693,35 @@ an example to send a SMS :
     } catch (Services_Twilio_RestException $e) {
         echo $e->getMessage();
     }
+
+# phpvideotoolkit (ffmpeg) 
+This library is a bridge between PHP and ffmpeg. The whole documentation is there : https://github.com/buggedcom/phpvideotoolkit-v2
+
+If you want to use its service, just instanciate services like this :
+
+    $options = $serviceManager->get('playgroundcore_module_options');
+    $phpvideotoolkitOptions = $options->getPhpvideotoolkit();
+    $config = new \PHPVideoToolkit\Config($phpvideotoolkitOptions);
+    $video = new \PHPVideoToolkit\Video($example_video_path, $config);
+    $output = $video->extractFrame(new \PHPVideoToolkit\Timecode(5))
+                    ->save('data/sample.jpg', null, \PHPVideoToolkit\Media::OVERWRITE_UNIQUE);
+
+The config is declared in playgroundcore.global.php or playgroundcore.local.php.
+
+Furthermore, a service has been created in PlaygroundCore to give you the ability to use the 'raw' ffmpeg :
+
+    $ffmpeg = $this->getServiceManager()->get('ffmpeg')
+                   ->addPreInputCommand('-custom-command');
+                   ->addCommand('-custom-command-with-arg', 'arg value');
+                   ->addPostOutputCommand('-output-command', 'another value')
+                   ->setOutputPath($target)
+                   ->execute();
+
+See https://github.com/buggedcom/phpvideotoolkit-v2#supplying-custom-commands for more infos
+
+## additional methods
+We've added additional methods to ease some operations :
+
+### mergeMpgVideos($videos, $target)
+This methods takes an array of mpeg videos as input + a target file as result and will merge the videos in the order of the array of videos as a mp4 file.
+This method is very fast.
