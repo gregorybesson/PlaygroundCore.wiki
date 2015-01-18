@@ -732,4 +732,8 @@ This method is very fast.
 
 ### createVideoFromImages($path, $target, $framerate, $fps)
 This method create a video from still images (png or jpg) with a path style like that : 'data/etape%01d.jpg'.
+
+    $ffmpeg = $this->getServiceLocator()->get('playgroundcore_ffmpeg_service');
+    $result = $ffmpeg->createVideoFromImages('data/etape%01d.jpg', 'data/yup.mp4');
+
 If you want more details, see here : http://trac.ffmpeg.org/wiki/Create%20a%20video%20slideshow%20from%20images
