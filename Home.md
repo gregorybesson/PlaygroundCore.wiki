@@ -723,10 +723,13 @@ See https://github.com/buggedcom/phpvideotoolkit-v2#supplying-custom-commands fo
 We've added additional methods to ease some operations :
 
 ### mergeMpgVideos($videos, $target)
-This methods takes an array of mpeg videos as input + a target file as result and will merge the videos in the order of the array of videos as a mp4 file.
+This method takes an array of mpeg videos as input + a target file as result and will merge the videos in the order of the array of videos as a mp4 file.
 This method is very fast.
 
     $ffmpeg = $this->getServiceLocator()->get('playgroundcore_ffmpeg_service');
     $videos = array('/path/to/video1.ts', '/path/to/video2.ts', '/path/to/video3.ts');
     $result = $ffmpeg->mergeMpgVideos($videos, '/path/to/output_video.mp4');
 
+### createVideoFromImages($path, $target, $framerate, $fps)
+This method create a video from still images (png or jpg) with a path style like that : 'data/etape%01d.jpg'.
+If you want more details, see here : http://trac.ffmpeg.org/wiki/Create%20a%20video%20slideshow%20from%20images
