@@ -725,3 +725,8 @@ We've added additional methods to ease some operations :
 ### mergeMpgVideos($videos, $target)
 This methods takes an array of mpeg videos as input + a target file as result and will merge the videos in the order of the array of videos as a mp4 file.
 This method is very fast.
+
+    $ffmpeg = $this->getServiceLocator()->get('playgroundcore_ffmpeg_service');
+    $videos = array('/path/to/video1.ts', '/path/to/video2.ts', '/path/to/video3.ts');
+    $result = $ffmpeg->mergeMpgVideos($videos, '/path/to/output_video.mp4');
+
