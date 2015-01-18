@@ -706,7 +706,19 @@ If you want to use its service, just instanciate services like this :
     $output = $video->extractFrame(new \PHPVideoToolkit\Timecode(5))
                     ->save('data/sample.jpg', null, \PHPVideoToolkit\Media::OVERWRITE_UNIQUE);
 
-The config is declared in playgroundcore.global.php or playgroundcore.local.php.
+The config is declared in playgroundcore.global.php or playgroundcore.local.php : 
+
+    'phpvideotoolkit' => array(
+        'temp_directory'              => '.',
+        'ffmpeg'                      => '/Users/greg/git/heineken/data/ffmpeg',
+        'ffprobe'                     => '/usr/local/bin/ffprobe',
+        'yamdi'                       => '/usr/local/bin/yamdi',
+        'qtfaststart'                 => '/usr/local/bin/qt-faststart',
+        'gif_transcoder'              => 'php',
+        'convert'                     => '/usr/local/bin/convert',
+        'gifsicle'                    => '/usr/local/bin/gifsicle',
+        'php_exec_infinite_timelimit' => true,
+    ),
 
 Furthermore, a service has been created in PlaygroundCore to give you the ability to use the 'raw' ffmpeg :
 
