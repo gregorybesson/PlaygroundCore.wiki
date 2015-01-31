@@ -736,7 +736,7 @@ We've added additional methods to ease some operations :
 
 ### mergeMpgVideos($videos, $target)
 This method takes an array of mpeg videos as input + a target file as result and will merge the videos in the order of the array of videos as a mp4 file.
-This method is very fast.
+This method is very fast but it applies only to MPEG videos (extension .ts).
 
     $ffmpeg = $this->getServiceLocator()->get('playgroundcore_ffmpeg_service');
     $videos = array('/path/to/video1.ts', '/path/to/video2.ts', '/path/to/video3.ts');
@@ -749,3 +749,15 @@ This method create a video from still images (png or jpg) with a path style like
     $result = $ffmpeg->createVideoFromImages('data/etape%01d.jpg', 'data/yup.mp4');
 
 If you want more details, see here : http://trac.ffmpeg.org/wiki/Create%20a%20video%20slideshow%20from%20images
+
+### transformMp4ToMpg($source, $target)
+This method transform a Mpeg video (extension .ts) to a mp4 video.
+
+    $ffmpeg = $this->getServiceLocator()->get('playgroundcore_ffmpeg_service');
+    $result = $ffmpeg->transformMp4ToMpg('data/video.ts', 'data/video.mp4');
+
+### mergeMp3ToMp4($audioSource, $videoSource, $target)
+This method merge a mp3 sound to a mp4 video.
+
+    $ffmpeg = $this->getServiceLocator()->get('playgroundcore_ffmpeg_service');
+    $result = $ffmpeg->transformMp4ToMpg('data/audio.mp3', 'data/video.mp4', 'data/video-result.mp4');
