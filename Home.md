@@ -398,13 +398,13 @@ Voici un exemple de configuration de layout sur le module Game :
     return array(
 	'core_layout' => array(
 		'PlaygroundGame' => array(
-			'default_layout' => 'layout/2columns-right',
+			'layout' => 'layout/2columns-right',
 			'controllers' => array(
 				'playgroundgame'   => array(
-					'default_layout' => 'layout/1column',
+					'layout' => 'layout/1column',
 					'actions' => array(
 						'index' => array(
-							'default_layout' => 'playgroundgame/layout/2columns-left',
+							'layout' => 'playgroundgame/layout/2columns-left',
 						)
 					),
 				),
@@ -413,12 +413,12 @@ Voici un exemple de configuration de layout sur le module Game :
 	),
     )
 
-Il est tout d'abord possible de définir un layout spécifique pour l'ensemble d'un module. Il suffira de renseigner l'entrée 'default_layout' du module. Ex. :
+Il est tout d'abord possible de définir un layout spécifique pour l'ensemble d'un module. Il suffira de renseigner l'entrée 'layout' du module. Ex. :
 
     return array(
 	'core_layout' => array(
 		'PlaygroundGame' => array(
-			'default_layout' => 'layout/2columns-right',
+			'layout' => 'layout/2columns-right',
 		),
 	),
     )
@@ -430,10 +430,10 @@ On peut ensuite associer des layouts spécifiques pour certains controllers du m
     return array(
 	'core_layout' => array(
 		'PlaygroundGame' => array(
-			'default_layout' => 'layout/2columns-right',
+			'layout' => 'layout/2columns-right',
 			'controllers' => array(
 				'playgroundgame'   => array(
-					'default_layout' => 'layout/1column',
+					'layout' => 'layout/1column',
 				),
 			),
 		),
@@ -447,13 +447,13 @@ Enfin, il est possible de spécialiser un layout pour une action. Ex. :
     return array(
 	'core_layout' => array(
 		'PlaygroundGame' => array(
-			'default_layout' => 'layout/2columns-right',
+			'layout' => 'layout/2columns-right',
 			'controllers' => array(
 				'playgroundgame'   => array(
-					'default_layout' => 'layout/1column',
+					'layout' => 'layout/1column',
 					'actions' => array(
 						'index' => array(
-							'default_layout' => 'playgroundgame/layout/2columns-left',
+							'layout' => 'playgroundgame/layout/2columns-left',
 						)
 					),
 				),
@@ -493,7 +493,7 @@ Voici un exemple de configuration complet, nous allons le détailler par la suit
 
     'core_layout' => array(
 	'PlaygroundGame' => array(
-		'default_layout' => 'layout/1column',
+		'layout' => 'layout/1column',
 		'children_views' => array(
 			'col_right'  => 'playground-game/layout/col-right/index.phtml',
 			'col_left'	 => 'playground-game/layout/col-left/index.phtml',
@@ -501,14 +501,14 @@ Voici un exemple de configuration complet, nous allons le détailler par la suit
 		),
 		'controllers' => array(
 			'playgroundgame'   => array(
-				'default_layout' => 'layout/1column',
+				'layout' => 'layout/1column',
 				'children_views' => array(
 					'col_right'  => 'playground-game/layout/col-right/playgroundgame.phtml',
 					'header'	=> 'playground-game/layout/header/playgroundgame.phtml'
 				),
 				'actions' => array(
 					'index' => array(
-						'default_layout' => 'layout/2columns-right',
+						'layout' => 'layout/2columns-right',
 						'children_views' => array(
 							'col_right'  => 'playground-game/layout/col-right/playgroundgame-intro.phtml',
 						),
@@ -526,7 +526,7 @@ On peut d'abord définir des vues spécifiques au niveau d'un module :
 
     'core_layout' => array(
 	'PlaygroundGame' => array(
-		'default_layout' => 'layout/3columns',
+		'layout' => 'layout/3columns',
 		'children_views' => array(
 			'col_right'  => 'playground-game/layout/col-right/index.phtml',
 			'col_left'	 => 'playground-game/layout/col-left/index.phtml',
@@ -547,7 +547,7 @@ Imaginons maintenant que je souhaite une présentation spéciale pour un control
 
     'core_layout' => array(
 	'PlaygroundGame' => array(
-		'default_layout' => 'layout/1column',
+		'layout' => 'layout/1column',
 		'children_views' => array(
 			'col_right'  => 'playground-game/layout/col-right/index.phtml',
 			'col_left'	 => 'playground-game/layout/col-left/index.phtml',
@@ -555,7 +555,7 @@ Imaginons maintenant que je souhaite une présentation spéciale pour un control
 		),
 		'controllers' => array(
 			'playgroundgame'   => array(
-				'default_layout' => 'layout/2columns-right',
+				'layout' => 'layout/2columns-right',
 				'children_views' => array(
 					'col_right'  => 'playground-game/layout/col-right/playgroundgame.phtml',
 					'header'	=> 'playground-game/layout/header/playgroundgame.phtml'
@@ -575,7 +575,7 @@ Enfin, je souhaite qu'une page gérée par l'action 'index' soit spécifiquement
 
     'core_layout' => array(
 	'PlaygroundGame' => array(
-		'default_layout' => 'layout/1column',
+		'layout' => 'layout/1column',
 		'children_views' => array(
 			'col_right'  => 'playground-game/layout/col-right/index.phtml',
 			'col_left'	 => 'playground-game/layout/col-left/index.phtml',
@@ -583,14 +583,14 @@ Enfin, je souhaite qu'une page gérée par l'action 'index' soit spécifiquement
 		),
 		'controllers' => array(
 			'playgroundgame'   => array(
-				'default_layout' => 'layout/1column',
+				'layout' => 'layout/1column',
 				'children_views' => array(
 					'col_right'  => 'playground-game/layout/col-right/playgroundgame.phtml',
 					'header'	=> 'playground-game/layout/header/playgroundgame.phtml'
 				),
 				'actions' => array(
 					'index' => array(
-						'default_layout' => 'layout/3columns',
+						'layout' => 'layout/3columns',
 						'children_views' => array(
 							'col_right'  => 'playground-game/layout/col-right/playgroundgame-intro.phtml',
 						),
