@@ -378,6 +378,11 @@ Cette fonctionnalité permet de transformer du texte en "slug" utilisable dans u
 
 Ce filtre permet de transformer par exemple "ceci est un texte d'essai" en "ceci-est-un-texte-d-essai"
 
+pour l'utiliser ad hoc :
+
+    $slugify = new \PlaygroundCore\Filter\Slugify;
+    echo $slugify('my Text to slugify'); // my-text-to-slugify
+
 ##Les layouts
 La configuration du layout global de l'application se déclare dans le respect de ZF2. Sur ce Framework, nous le faisons au niveau du module application :
 
